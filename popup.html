@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f9f7;
+      --surface: #ffffff;
+      --border: #e8e8e4;
+      --text: #1a1a18;
+      --muted: #9a9a94;
+      --accent: #1a1a18;
+      --safe: #2d6a4f;
+      --safe-bg: #f0faf4;
+      --scam: #c1121f;
+      --scam-bg: #fff5f5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141412;
+        --surface: #1e1e1c;
+        --border: #2e2e2a;
+        --text: #f0f0ec;
+        --muted: #6a6a64;
+        --accent: #f0f0ec;
+        --safe: #74c69d;
+        --safe-bg: #0d2b1e;
+        --scam: #e5383b;
+        --scam-bg: #2b0d0e;
+      }
+    }
+
+    body {
+      width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      background: var(--text);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    #result {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    #result.visible { display: block; }
+
+    #result.safe {
+      border-color: var(--safe);
+      background: var(--safe-bg);
+      color: var(--safe);
+    }
+
+    #result.scam {
+      border-color: var(--scam);
+      background: var(--scam-bg);
+      color: var(--scam);
+    }
+
+    #result.loading {
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🔍</div>
+    <div>
+      <h1>Scam Detector</h1>
+      <div class="subtitle">powered by AI</div>
+    </div>
+  </header>
+
+  <button id="analyzeBtn">Analyze This Email</button>
+  <div id="result"></div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
